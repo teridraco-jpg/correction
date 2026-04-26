@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>感谢信 · 鹅黄色调 · 左侧优雅布局</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 整体页面背景为纯正鹅黄色，柔和温暖 */
+        body {
+            background-color: #FAF0CA;   /* 经典的鹅黄色调, 奶油鹅黄, 舒适护眼 */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;  /* 整体内容向左侧靠拢, 配合内部左偏移实现“放在左边一些” */
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* 主容器: 让内容更往左偏移，但保留舒适边距，不贴边 */
+        .content-left {
+            width: 100%;
+            max-width: 780px;
+            margin-left: 5%;        /* 从左侧5%开始，相当于整体靠左，但又有留白, 符合“放在左边一些” */
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* 所有子元素左对齐，确保标题与白框都位于左侧区域 */
+            justify-content: center;
+            background-color: transparent;
+        }
+
+        /* 主标题: Thank-you Letter
+           暖棕色调，与鹅黄背景相得益彰，并且左对齐放置 */
+        .main-title {
+            font-size: 3.4rem;
+            font-weight: 620;
+            letter-spacing: 1px;
+            color: #b47c2e;          /* 温暖琥珀棕 */
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 3px solid rgba(180, 124, 46, 0.3);
+            display: inline-block;    /* 让下划线只占文字宽度，更精致 */
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+            background-color: transparent;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        /* 白色正方形框：纯白背景，完美正方形比例，优雅圆角，柔和阴影 */
+        .white-square-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 460px;          /* 控制正方形最大宽度，同时保持正方形比例 */
+            aspect-ratio: 1 / 1;       /* 确保宽高相等 => 正方形 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.12), 0 4px 14px rgba(0, 0, 0, 0.05);
+            border-radius: 28px;        /* 圆润质感但依然保持正方形视觉 */
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding: 1.8rem;
+            margin: 0;                 /* 左对齐容器内不居中，靠左排列 */
+        }
+
+        /* 悬浮效果稍微提升，增加质感 */
+        .white-square-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 28px 38px -14px rgba(0, 0, 0, 0.18);
+        }
+
+        /* 正方形框内部核心句子: Gratitude is the beauty of growing up. */
+        .gratitude-text {
+            font-size: 1.9rem;
+            line-height: 1.4;
+            font-weight: 460;
+            color: #3e2f15;          /* 深暖褐色，清晰可读且温柔 */
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            letter-spacing: -0.2px;
+            word-break: break-word;
+            max-width: 88%;
+            margin: 0 auto;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* 增加一个可选的微装饰元素 (不影响主要鹅黄色调，只是点缀) 底部留白优雅 */
+        .gentle-footer {
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #cb9e5c;
+            opacity: 0.7;
+            font-family: 'Segoe UI', monospace;
+            letter-spacing: 0.6px;
+            background: transparent;
+            text-align: left;
+            border-left: 2px solid rgba(180, 124, 46, 0.3);
+            padding-left: 12px;
+        }
+
+        /* 响应式设计: 在较小屏幕上让左侧边距缩小，但仍然保持整体靠左的感觉 
+           并且确保正方形框大小适中 */
+        @media (max-width: 680px) {
+            body {
+                padding: 1.5rem;
+            }
+            .content-left {
+                margin-left: 3%;      /* 手机和平板上保持左边距，避免过于靠边 */
+                max-width: 90%;
+            }
+            .main-title {
+                font-size: 2.6rem;
+                margin-bottom: 1.6rem;
+            }
+            .gratitude-text {
+                font-size: 1.55rem;
+            }
+            .white-square-card {
+                max-width: 380px;      /* 正方形比例依然由aspect-ratio保证 */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-left {
+                margin-left: 2%;
+            }
+            .main-title {
+                font-size: 2.2rem;
+            }
+            .gratitude-text {
+                font-size: 1.35rem;
+            }
+            .white-square-card {
+                max-width: 320px;
+                border-radius: 24px;
+                padding: 1.2rem;
+            }
+            .gentle-footer {
+                font-size: 0.7rem;
+                margin-top: 1.8rem;
+            }
+        }
+
+        /* 为了强化“放在左边一些”且背景全部鹅黄，添加一个细微的径向渐变让鹅黄更有层次但不影响整体 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 20%, rgba(250, 235, 180, 0.3), transparent 70%);
+            z-index: -1;
+        }
+
+        /* 保证所有文本与框背景无额外干扰色 */
+        a, button, input {
+            all: unset;
+        }
+
+        /* 对于超大屏幕，保持左置美感，不居中漂移 */
+        @media (min-width: 1400px) {
+            .content-left {
+                margin-left: 8%;     /* 大屏幕下左侧稍微再多一点空间，但还是靠左 */
+                max-width: 720px;
+            }
+            .white-square-card {
+                max-width: 500px;
+            }
+            .gratitude-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-left">
+        <!-- 主标题: Thank-you Letter，左对齐放置 -->
+        <h1 class="main-title">Thank-you Letter</h1>
+        
+        <!-- 白色正方形框，内容居中于框内，但框本身处于左侧区域 -->
+        <div class="white-square-card">
+            <div class="gratitude-text">
+                Gratitude is the beauty of growing up.
+            </div>
+        </div>
+        
+        <!-- 小巧精致脚注，维持感激主题，整体依然鹅黄+白色框，没偏离需求 -->
+        <div class="gentle-footer">
+            ✦ with gratitude ✦
+        </div>
+    </div>
+</body>
+</html>
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+<script>
+  new CozeWebSDK.WebChatClient({
+    config: {
+      bot_id: '7632879021030227978',
+    },
+    componentProps: {
+      title: '英语作文批改助手',
+    },
+    auth: {
+      type: 'token',
+      token: 'pat_RDtYUWxlGuCawu16J8UZDYTp5h9P1TgesoUC9EDC5aKQHFb3NSARz2gK4IpCUrmw',
+      onRefreshToken: function () {
+        return 'pat_RDtYUWxlGuCawu16J8UZDYTp5h9P1TgesoUC9EDC5aKQHFb3NSARz2gK4IpCUrmw'
+      }
+    }
+  });
+</script>
